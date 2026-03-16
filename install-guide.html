@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>갤럭시 탭 설치 가이드</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f6fb; --white: #fff; --border: #e2e6f0;
+    --text: #1a1d2e; --dim: #6b7280;
+    --accent: #4f46e5; --accent-light: #eef2ff;
+    --green: #10b981; --green-light: #ecfdf5;
+    --orange: #f59e0b; --orange-light: #fffbeb;
+    --font: 'Noto Sans KR', sans-serif;
+    --mono: 'Space Mono', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); font-family: var(--font); color: var(--text); padding: 32px 20px 60px; line-height: 1.7; }
+  .wrap { max-width: 720px; margin: 0 auto; }
+
+  .hero {
+    background: linear-gradient(135deg, #1e1b4b, #3730a3);
+    border-radius: 18px; padding: 36px 32px; margin-bottom: 36px; color: white;
+  }
+  .hero h1 { font-size: 26px; font-weight: 900; margin-bottom: 8px; }
+  .hero p  { font-size: 14px; opacity: 0.75; }
+  .hero-tags { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .tag { background: rgba(255,255,255,0.15); border-radius: 20px; padding: 3px 12px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; }
+
+  .card { background: var(--white); border: 1px solid var(--border); border-radius: 16px; margin-bottom: 20px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+  .card-head { display: flex; align-items: center; gap: 14px; padding: 18px 22px; border-bottom: 1px solid var(--border); background: var(--white); }
+  .step-num { width: 34px; height: 34px; background: var(--accent); color: white; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 900; flex-shrink: 0; }
+  .card-head h2 { font-size: 16px; font-weight: 700; }
+  .card-head p  { font-size: 12px; color: var(--dim); margin-top: 1px; }
+  .card-body { padding: 20px 22px; }
+
+  .browser-mock { background: #f9fafb; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin: 12px 0; }
+  .browser-bar { background: #f3f4f6; padding: 8px 14px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); }
+  .bdots { display: flex; gap: 5px; }
+  .bdot { width: 10px; height: 10px; border-radius: 50%; }
+  .burl { flex: 1; background: white; border: 1px solid var(--border); border-radius: 5px; padding: 4px 10px; font-size: 11px; color: var(--dim); font-family: var(--mono); }
+  .browser-content { padding: 16px; font-size: 13px; }
+
+  .steps-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .steps-list li { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; }
+  .steps-list li .n { width: 22px; height: 22px; background: var(--accent-light); color: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; margin-top: 2px; }
+
+  .terminal { background: #1a1a2e; border-radius: 10px; overflow: hidden; font-family: var(--mono); font-size: 12px; margin: 12px 0; }
+  .term-bar { background: #2d2d44; padding: 8px 14px; display: flex; align-items: center; gap: 6px; }
+  .term-body { padding: 14px 18px; line-height: 2; color: #e2e8f0; }
+  .t-dim { color: #6b7280; }
+  .t-green { color: #34d399; }
+  .t-blue { color: #60a5fa; }
+  .t-url { color: #60a5fa; text-decoration: underline; }
+
+  .callout { display: flex; gap: 10px; padding: 12px 16px; border-radius: 10px; margin: 12px 0; font-size: 13.5px; align-items: flex-start; }
+  .callout.info   { background: var(--accent-light); border-left: 3px solid var(--accent); }
+  .callout.success{ background: var(--green-light);  border-left: 3px solid var(--green); }
+  .callout.warn   { background: var(--orange-light); border-left: 3px solid var(--orange); }
+  .callout strong { display: block; font-weight: 700; margin-bottom: 2px; }
+  .callout-icon   { font-size: 17px; flex-shrink: 0; margin-top: 1px; }
+
+  code { font-family: var(--mono); background: #f1f5f9; border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px; font-size: 12px; color: var(--accent); }
+
+  .divider { height: 1px; background: var(--border); margin: 14px 0; }
+
+  /* 파일 트리 */
+  .ftree { background: #1e1e2e; border-radius: 10px; padding: 16px 20px; font-family: var(--mono); font-size: 12px; line-height: 2; color: #e2e8f0; margin: 12px 0; }
+  .ft-folder { color: #fbbf24; }
+  .ft-file   { color: #93c5fd; }
+  .ft-new    { font-size: 10px; padding: 1px 6px; border-radius: 3px; margin-left: 8px; background: rgba(52,211,153,0.2); color: #34d399; font-weight: 600; }
+  .ft-copy   { font-size: 10px; padding: 1px 6px; border-radius: 3px; margin-left: 8px; background: rgba(251,191,36,0.2); color: #fbbf24; font-weight: 600; }
+
+  /* 태블릿 모킹 */
+  .tablet-mock {
+    background: #1a1a2e; border-radius: 16px; padding: 20px;
+    display: flex; justify-content: center; margin: 16px 0;
+  }
+  .tablet-screen {
+    background: #0e0e16; border-radius: 10px; border: 2px solid #363650;
+    width: 100%; max-width: 420px; overflow: hidden;
+  }
+  .tab-statusbar { background: #14141e; padding: 6px 12px; display: flex; justify-content: space-between; font-size: 9px; color: #50507a; font-family: var(--mono); }
+  .tab-content { padding: 12px; display: flex; gap: 10px; align-items: center; }
+  .tab-ring { width: 70px; height: 70px; border-radius: 50%; border: 4px solid #4f9eff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .tab-ring-text { font-family: var(--mono); font-size: 13px; font-weight: 700; color: #4f9eff; }
+  .tab-ring2 { border-color: #a855f7; }
+  .tab-ring-text2 { color: #a855f7; }
+  .tab-middle { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+  .tab-time { font-family: var(--mono); font-size: 22px; font-weight: 700; color: #4f9eff; letter-spacing: 1px; }
+  .tab-label { font-size: 9px; color: #50507a; letter-spacing: 0.15em; }
+  .tab-bar { height: 2px; background: #4f9eff; border-radius: 1px; }
+  .tab-ctrl { display: flex; flex-direction: column; gap: 4px; align-items: center; }
+  .tab-play { width: 32px; height: 32px; border-radius: 50%; border: 2px solid #4f9eff; background: rgba(79,158,255,0.1); color: #4f9eff; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+  .tab-aux  { display: flex; gap: 4px; }
+  .tab-sm   { width: 22px; height: 22px; border-radius: 50%; border: 1px solid #363650; background: #1c1c2a; color: #8888aa; display: flex; align-items: center; justify-content: center; font-size: 9px; }
+
+  .install-btn-mock {
+    background: #4f46e5; color: white; border-radius: 10px;
+    padding: 10px 18px; text-align: center; font-size: 13px; font-weight: 700;
+    margin: 10px 0; display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="hero-tags">
+      <span class="tag">📱 갤럭시 탭</span>
+      <span class="tag">🆓 무료</span>
+      <span class="tag">⏱ 약 15분</span>
+    </div>
+    <h1 style="margin-top:10px">발표 타이머<br>갤럭시 탭 설치 가이드</h1>
+    <p>GitHub Pages (무료 웹 호스팅) → PWA 설치 순서로 진행합니다</p>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="step-num">1</div>
+      <div>
+        <h2>GitHub 계정 만들기</h2>
+        <p>이미 있으면 이 단계는 건너뛰세요</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <ul class="steps-list">
+        <li><div class="n">1</div><div><a href="https://github.com" style="color:var(--accent)">github.com</a> 접속 → <strong>Sign up</strong> 클릭</div></li>
+        <li><div class="n">2</div><div>이메일, 비밀번호, 사용자명 입력 후 가입 완료</div></li>
+        <li><div class="n">3</div><div>이메일 인증 완료</div></li>
+      </ul>
+      <div class="callout info" style="margin-top:14px">
+        <div class="callout-icon">ℹ️</div>
+        <div><strong>GitHub Pages란?</strong>GitHub에 파일을 올리면 자동으로 웹사이트 주소를 만들어주는 무료 서비스예요. <code>https://사용자명.github.io/저장소명</code> 형태의 주소가 생겨요.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="step-num">2</div>
+      <div>
+        <h2>새 저장소(Repository) 만들기</h2>
+        <p>파일을 담을 폴더를 GitHub에 만듭니다</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <ul class="steps-list">
+        <li><div class="n">1</div><div>GitHub 로그인 후 우측 상단 <strong>＋ → New repository</strong> 클릭</div></li>
+        <li><div class="n">2</div><div>Repository name: <code>pres-timer</code> 입력</div></li>
+        <li><div class="n">3</div><div><strong>Public</strong> 선택 (Pages는 Public이어야 무료)</div></li>
+        <li><div class="n">4</div><div><strong>Add a README file</strong> 체크 ✅</div></li>
+        <li><div class="n">5</div><div><strong>Create repository</strong> 클릭</div></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="step-num">3</div>
+      <div>
+        <h2>파일 올리기</h2>
+        <p>pwa-timer 폴더 안의 파일 3개를 업로드합니다</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="callout warn">
+        <div class="callout-icon">📁</div>
+        <div><strong>올려야 할 파일 (3개)</strong>다운받은 <code>pwa-timer</code> 폴더 안에 있어요.</div>
+      </div>
+
+      <div class="ftree">
+        <div><span class="ft-folder">📁</span> pwa-timer/</div>
+        <div style="padding-left:20px">
+          <div><span>├─</span> <span class="ft-file">📄 index.html</span> <span class="ft-copy">업로드</span></div>
+          <div><span>├─</span> <span class="ft-file">📄 manifest.json</span> <span class="ft-copy">업로드</span></div>
+          <div><span>└─</span> <span class="ft-file">📄 sw.js</span> <span class="ft-copy">업로드</span></div>
+        </div>
+      </div>
+
+      <ul class="steps-list">
+        <li><div class="n">1</div><div>저장소 페이지에서 <strong>Add file → Upload files</strong> 클릭</div></li>
+        <li><div class="n">2</div><div>위 3개 파일을 드래그 앤 드롭</div></li>
+        <li><div class="n">3</div><div>하단 <strong>Commit changes</strong> 클릭</div></li>
+      </ul>
+
+      <div class="callout info" style="margin-top:12px">
+        <div class="callout-icon">💡</div>
+        <div><strong>아이콘 이미지는?</strong>없어도 작동해요. 홈 화면 아이콘은 기본 브라우저 아이콘으로 표시됩니다. 나중에 원하시면 192×192, 512×512 PNG 파일을 추가로 올릴 수 있어요.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="step-num">4</div>
+      <div>
+        <h2>GitHub Pages 활성화</h2>
+        <p>저장소를 웹사이트로 공개합니다</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <ul class="steps-list">
+        <li><div class="n">1</div><div>저장소 상단 <strong>Settings</strong> 탭 클릭</div></li>
+        <li><div class="n">2</div><div>왼쪽 메뉴에서 <strong>Pages</strong> 클릭</div></li>
+        <li><div class="n">3</div><div><strong>Source</strong> 에서 <code>Deploy from a branch</code> 선택</div></li>
+        <li><div class="n">4</div><div>Branch: <code>main</code> 선택 → <strong>Save</strong></div></li>
+        <li><div class="n">5</div><div>1~2분 기다리면 아래 주소가 생성됩니다:</div></li>
+      </ul>
+
+      <div class="browser-mock" style="margin-top:12px">
+        <div class="browser-bar">
+          <div class="bdots">
+            <div class="bdot" style="background:#ff5f57"></div>
+            <div class="bdot" style="background:#febc2e"></div>
+            <div class="bdot" style="background:#28c840"></div>
+          </div>
+          <div class="burl">https://<strong>사용자명</strong>.github.io/pres-timer</div>
+        </div>
+        <div class="browser-content" style="color:#6b7280;font-size:12px">
+          ✅ 이 주소가 생기면 성공! 갤럭시 탭에서 이 주소로 접속하세요.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 5 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="step-num" style="background:#10b981">5</div>
+      <div>
+        <h2>갤럭시 탭에서 앱 설치</h2>
+        <p>크롬 브라우저로 접속 후 홈 화면에 추가</p>
+      </div>
+    </div>
+    <div class="card-body">
+
+      <div class="tablet-mock">
+        <div class="tablet-screen">
+          <div class="tab-statusbar"><span>9:41</span><span>●●●●  WiFi  🔋</span></div>
+          <div class="tab-content">
+            <div>
+              <div class="tab-ring"><div class="tab-ring-text">09:59</div></div>
+            </div>
+            <div style="width:8px"></div>
+            <div>
+              <div class="tab-ring tab-ring2"><div class="tab-ring-text tab-ring-text2">20:00</div></div>
+            </div>
+            <div class="tab-middle">
+              <div style="font-size:9px;color:#50507a;letter-spacing:0.1em">● 발표 &nbsp;&nbsp; ● 질의응답</div>
+              <div class="tab-time">09:59:00</div>
+              <div class="tab-label">REMAINING</div>
+              <div class="tab-bar" style="width:100%"></div>
+            </div>
+            <div class="tab-ctrl">
+              <div class="tab-play">▶</div>
+              <div class="tab-aux">
+                <div class="tab-sm">⏸</div>
+                <div class="tab-sm">↺</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ul class="steps-list">
+        <li><div class="n">1</div><div>갤럭시 탭에서 <strong>크롬 브라우저</strong> 열기</div></li>
+        <li><div class="n">2</div><div>위에서 만든 주소 입력: <code>https://사용자명.github.io/pres-timer</code></div></li>
+        <li><div class="n">3</div><div>타이머가 정상 표시되면 오른쪽 상단 <strong>⋮ 메뉴</strong> 탭</div></li>
+        <li><div class="n">4</div><div><strong>"홈 화면에 추가"</strong> 또는 <strong>"앱 설치"</strong> 선택</div></li>
+        <li><div class="n">5</div><div><strong>설치</strong> 확인 → 홈 화면에 <strong>⏱ 발표타이머</strong> 아이콘 생성!</div></li>
+      </ul>
+
+      <div class="callout success" style="margin-top:14px">
+        <div class="callout-icon">🎉</div>
+        <div><strong>완료!</strong>이제 홈 화면 아이콘을 탭하면 전체화면으로 앱이 실행됩니다. 인터넷이 없어도 오프라인으로 작동해요!</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="callout warn">
+        <div class="callout-icon">⚠️</div>
+        <div><strong>항상위 기능은 태블릿에서 지원 안 돼요</strong>Android 특성상 앱이 항상 최상단에 뜨는 기능은 불가능해요. 발표 중에는 화면 분할 또는 화면 고정(pinning) 기능을 활용해보세요.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 화면 고정 팁 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="step-num" style="background:#f59e0b">💡</div>
+      <div>
+        <h2>발표 중 화면 고정 팁</h2>
+        <p>항상위 대신 사용할 수 있는 갤럭시 탭 기능</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <ul class="steps-list">
+        <li>
+          <div class="n">①</div>
+          <div>
+            <strong>화면 고정(Screen Pinning)</strong><br>
+            <span style="font-size:13px;color:var(--dim)">설정 → 잠금화면 및 보안 → 화면 고정 ON<br>
+            타이머 앱 실행 후 최근 앱 버튼 → 앱 아이콘 탭 → 고정<br>
+            → 다른 앱으로 전환 불가, 타이머만 표시됨</span>
+          </div>
+        </li>
+        <li>
+          <div class="n">②</div>
+          <div>
+            <strong>화면 분할</strong><br>
+            <span style="font-size:13px;color:var(--dim)">최근 앱 버튼 → 타이머 아이콘 탭 → 분할 화면<br>
+            → 위쪽 절반에 타이머, 아래쪽에 PPT 뷰어 동시 표시</span>
+          </div>
+        </li>
+        <li>
+          <div class="n">③</div>
+          <div>
+            <strong>Samsung DeX 모드 (탭S 시리즈)</strong><br>
+            <span style="font-size:13px;color:var(--dim)">DeX 모드에서는 창을 자유롭게 배치 가능<br>
+            → PC와 유사하게 타이머를 작은 창으로 항상 위에 배치 가능</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
